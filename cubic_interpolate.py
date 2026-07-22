@@ -93,15 +93,9 @@ def plot_vol_surface(df, ticker):
         print("No data available for plotting.")
         return
 
-    # Data for interpolation
-    # Use only necessary columns to avoid confusion
     points = df[['log_moneyness', 'ttm']].values
     values = df['impliedVolatility'].values
 
-    # Check for duplicates in points (Log-Moneyness, TTM) and average them if necessary
-    # Griddata can handle duplicates but averaging is cleaner
-    # For simplicity, let's just use unique points or let griddata handle it (it might fail with exact duplicates)
-    # Group by TTM and Moneyness and take mean IV
     grouped = df.groupby(['log_moneyness', 'ttm'])['impliedVolatility'].mean().reset_index()
     x = grouped['log_moneyness'].values
     y = grouped['ttm'].values
@@ -130,7 +124,6 @@ def plot_vol_surface(df, ticker):
 
     surf = ax.plot_surface(grid_x, grid_y, grid_z, cmap='viridis', edgecolor='none', alpha=0.8)
     
-    # Blender-style Keybinds
     def on_key_press(event):
         if event.key == '1': # Front View
             ax.view_init(elev=0, azim=-90)
